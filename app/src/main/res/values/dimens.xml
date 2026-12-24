@@ -1,0 +1,3 @@
+<resources>
+    <dimen name="connect_horizontal_padding">18dp</dimen>
+</resources>

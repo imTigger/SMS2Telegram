@@ -1,12 +1,17 @@
 package com.tigerworkshop.sms2telegram.ui
 
 import android.Manifest
+import android.content.ClipboardManager
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.view.Gravity
+import android.view.LayoutInflater
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
@@ -44,11 +49,7 @@ class MainActivity : AppCompatActivity() {
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
             updatePermissionUi()
             if (granted) {
-                Toast.makeText(
-                    this@MainActivity,
-                    getString(R.string.step2_completed),
-                    Toast.LENGTH_SHORT
-                ).show()
+                showToast(getString(R.string.step2_completed))
 
                 // Enable forwarding by default once permission is granted
                 settingsRepository.setForwardingEnabled(true)
@@ -56,11 +57,7 @@ class MainActivity : AppCompatActivity() {
                 // Move to step 3 automatically once permission is granted
                 showStep(WizardStep.STEP3_SUMMARY)
             } else {
-                Toast.makeText(
-                    this,
-                    getString(R.string.permission_required_message),
-                    Toast.LENGTH_LONG
-                ).show()
+                showToast(getString(R.string.permission_required_message), Toast.LENGTH_LONG)
 
                 // Check if we should show rationale (user can still be asked)
                 // If false, it means "don't ask again" was selected
@@ -78,11 +75,7 @@ class MainActivity : AppCompatActivity() {
                 // Permission granted, enable the feature
                 settingsRepository.setShowSimNameEnabled(true)
                 binding.switchShowSimName.isChecked = true
-                Toast.makeText(
-                    this@MainActivity,
-                    getString(R.string.phone_state_permission_granted),
-                    Toast.LENGTH_SHORT
-                ).show()
+                showToast(getString(R.string.phone_state_permission_granted))
             } else {
                 // Permission denied, keep toggle off
                 binding.switchShowSimName.isChecked = false
@@ -127,6 +120,33 @@ class MainActivity : AppCompatActivity() {
                 binding.inputLayoutChatId.error = null
             }
         }
+        binding.inputLayoutToken.setStartIconOnClickListener {
+            pasteTokenFromClipboard()
+        }
+    }
+
+    private fun showToast(message: String, duration: Int = Toast.LENGTH_SHORT) {
+        val view = LayoutInflater.from(this).inflate(R.layout.view_toast_dark, null)
+        view.findViewById<TextView>(R.id.text_toast).text = message
+        val offsetPx = (24 * resources.displayMetrics.density).toInt()
+        Toast(applicationContext).apply {
+            this.view = view
+            this.duration = duration
+            setGravity(Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL, 0, offsetPx)
+            show()
+        }
+    }
+
+    private fun pasteTokenFromClipboard() {
+        val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+        val value = clipboard?.primaryClip?.getItemAt(0)?.coerceToText(this)?.toString()?.trim()
+        if (value.isNullOrEmpty()) {
+            showToast(getString(R.string.toast_clipboard_empty))
+            return
+        }
+        binding.inputToken.setText(value)
+        binding.inputToken.setSelection(value.length)
+        showToast(getString(R.string.toast_token_pasted))
     }
 
     private fun initWizardInitialStep() {
@@ -151,6 +171,28 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun showHelpDialog() {
+        val steps = listOf(
+            R.string.help_step1,
+            R.string.help_step2,
+            R.string.help_step3,
+            R.string.help_note
+        ).joinToString(separator = "\n\n") { getString(it) }
+
+        AlertDialog.Builder(this)
+            .setTitle(R.string.help_title)
+            .setMessage(steps)
+            .setPositiveButton(R.string.help_open_botfather) { _, _ ->
+                try {
+                    startActivity(Intent(Intent.ACTION_VIEW, "https://t.me/BotFather".toUri()))
+                } catch (_: Exception) {
+                    showToast("No browser installed")
+                }
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
     private fun openHowToUsePage() {
         val uri = "https://github.com/imTigger/SMS2Telegram/tree/main?tab=readme-ov-file#how-to-use".toUri()
         val intent = Intent(Intent.ACTION_VIEW, uri).apply {
@@ -159,7 +201,7 @@ class MainActivity : AppCompatActivity() {
         try {
             startActivity(intent)
         } catch (_: Exception) {
-            Toast.makeText(this, "No browser installed", Toast.LENGTH_SHORT).show()
+            showToast("No browser installed")
         }
     }
 
@@ -217,9 +259,9 @@ class MainActivity : AppCompatActivity() {
             fetchChatIds()
         }
 
-        // Small helper link: open How to Use page
+        // Small helper link: show in-app instructions modal
         binding.buttonLearnHowToObtain.setOnClickListener {
-            openHowToUsePage()
+            showHelpDialog()
         }
 
         // Step 2: request permission
@@ -238,7 +280,7 @@ class MainActivity : AppCompatActivity() {
             } else {
                 getString(R.string.forwarding_disabled)
             }
-            Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+            showToast(message)
 
             if (isChecked && pendingMessageOutbox.pendingCount() > 0) {
                 TelegramDeliveryWorker.enqueue(this)
@@ -341,6 +383,7 @@ class MainActivity : AppCompatActivity() {
 
         lifecycleScope.launch {
             binding.buttonValidateAndContinue.isEnabled = false
+            binding.buttonValidateAndContinue.text = getString(R.string.validating)
             try {
                 val result = telegramForwarder.sendMessage(
                     token = token,
@@ -357,11 +400,7 @@ class MainActivity : AppCompatActivity() {
                         TelegramDeliveryWorker.enqueue(this@MainActivity)
                     }
 
-                    Toast.makeText(
-                        this@MainActivity,
-                        getString(R.string.step1_completed),
-                        Toast.LENGTH_SHORT
-                    ).show()
+                    showToast(getString(R.string.step1_completed))
 
                     updateLastStatus()
 
@@ -378,11 +417,12 @@ class MainActivity : AppCompatActivity() {
                         errorMessage
                     )
                     settingsRepository.saveLastForwardStatus(errorText)
-                    Toast.makeText(this@MainActivity, errorMessage, Toast.LENGTH_LONG).show()
+                    showToast(errorMessage, Toast.LENGTH_LONG)
                     updateLastStatus()
                 }
             } finally {
                 binding.buttonValidateAndContinue.isEnabled = true
+                binding.buttonValidateAndContinue.text = getString(R.string.label_validate_and_continue)
             }
         }
     }
@@ -438,7 +478,7 @@ class MainActivity : AppCompatActivity() {
         try {
             startActivity(intent)
         } catch (e: Exception) {
-            Toast.makeText(this, "Unable to open settings", Toast.LENGTH_SHORT).show()
+            showToast("Unable to open settings")
         }
     }
 
@@ -517,7 +557,7 @@ class MainActivity : AppCompatActivity() {
     private fun sendTestMessage() {
         val settings = settingsRepository.loadSettings()
         if (settings == null) {
-            Toast.makeText(this, getString(R.string.label_not_configured), Toast.LENGTH_SHORT).show()
+            showToast(getString(R.string.label_not_configured))
             return
         }
 
@@ -533,14 +573,14 @@ class MainActivity : AppCompatActivity() {
                 if (result.isSuccess) {
                     val successText = timeFormatter.format(Date()) + " " + getString(R.string.test_message_success)
                     settingsRepository.saveLastForwardStatus(successText)
-                    Toast.makeText(this@MainActivity, successText, Toast.LENGTH_SHORT).show()
+                    showToast(successText)
                 } else {
                     val errorText = timeFormatter.format(Date()) + " " + getString(
                         R.string.test_message_error,
                         result.exceptionOrNull()?.localizedMessage ?: "unknown error"
                     )
                     settingsRepository.saveLastForwardStatus(errorText)
-                    Toast.makeText(this@MainActivity, errorText, Toast.LENGTH_LONG).show()
+                    showToast(errorText, Toast.LENGTH_LONG)
                 }
                 updateLastStatus()
             } finally {
@@ -552,19 +592,19 @@ class MainActivity : AppCompatActivity() {
     private fun retryPendingMessages() {
         val pendingCount = pendingMessageOutbox.pendingCount()
         if (pendingCount == 0) {
-            Toast.makeText(this, getString(R.string.retry_pending_none), Toast.LENGTH_SHORT).show()
+            showToast(getString(R.string.retry_pending_none))
             updateLastStatus()
             return
         }
 
         if (!settingsRepository.isForwardingEnabled()) {
-            Toast.makeText(this, getString(R.string.retry_pending_enable_forwarding), Toast.LENGTH_LONG).show()
+            showToast(getString(R.string.retry_pending_enable_forwarding), Toast.LENGTH_LONG)
             updateLastStatus()
             return
         }
 
         if (settingsRepository.loadSettings() == null) {
-            Toast.makeText(this, getString(R.string.label_not_configured), Toast.LENGTH_SHORT).show()
+            showToast(getString(R.string.label_not_configured))
             updateLastStatus()
             return
         }
@@ -574,7 +614,7 @@ class MainActivity : AppCompatActivity() {
         )
         TelegramDeliveryWorker.enqueue(this)
         updateLastStatus()
-        Toast.makeText(this, getString(R.string.retry_pending_started), Toast.LENGTH_SHORT).show()
+        showToast(getString(R.string.retry_pending_started))
     }
 
     private fun showPendingMessagesDialog() {
@@ -618,13 +658,13 @@ class MainActivity : AppCompatActivity() {
                 if (result.isSuccess) {
                     val chats = result.getOrNull().orEmpty()
                     if (chats.isEmpty()) {
-                        Toast.makeText(this@MainActivity, getString(R.string.chat_id_empty), Toast.LENGTH_SHORT).show()
+                        showToast(getString(R.string.chat_id_empty))
                     } else {
                         showChatSelectionDialog(chats)
                     }
                 } else {
                     val message = result.exceptionOrNull()?.localizedMessage ?: "unknown error"
-                    Toast.makeText(this@MainActivity, getString(R.string.chat_id_fetch_error, message), Toast.LENGTH_LONG).show()
+                    showToast(getString(R.string.chat_id_fetch_error, message), Toast.LENGTH_LONG)
                 }
             } finally {
                 toggleChatFetchUi(false)
@@ -658,7 +698,7 @@ class MainActivity : AppCompatActivity() {
                 val selected = chats[which]
                 binding.inputChatId.setText(selected.id.toString())
                 binding.inputLayoutChatId.error = null
-                Toast.makeText(this, getString(R.string.chat_id_selected), Toast.LENGTH_SHORT).show()
+                showToast(getString(R.string.chat_id_selected))
             }
             .setNegativeButton(android.R.string.cancel, null)
             .show()
