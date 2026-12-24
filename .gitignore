@@ -24,12 +24,10 @@ keystore.jks/
 
 # Gradle wrapper jar (should be tracked as script, but the jar can be ignored)
 **/gradle-wrapper.jar
-!gradle/wrapper/gradle-wrapper.jar
 
 # Kotlin/Java
 *.class
 *.jar
-!gradle/wrapper/gradle-wrapper.jar
 *.war
 *.ear
 *.dex

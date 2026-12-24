@@ -15,7 +15,6 @@ import com.tigerworkshop.sms2telegram.data.PendingMessageOutbox
 import com.tigerworkshop.sms2telegram.data.SettingsRepository
 import com.tigerworkshop.sms2telegram.data.StatusUpdateBus
 import com.tigerworkshop.sms2telegram.data.TelegramDeliveryWorker
-import com.tigerworkshop.sms2telegram.data.DeviceInfo
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -108,10 +107,6 @@ class SmsReceiver : BroadcastReceiver() {
                 appendLine("SIM: #$simSlotIndex")
             }
             appendLine("Time: ${timeFormatter.format(Date())}")
-            if (repository.isDeviceInfoEnabled()) {
-                appendLine()
-                appendLine(DeviceInfo.build(appContext))
-            }
             appendLine()
             append(body)
         }

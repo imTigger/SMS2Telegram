@@ -226,13 +226,6 @@
                     android:layout_marginTop="8dp"
                     android:text="@string/show_sim_name" />
 
-                <com.google.android.material.switchmaterial.SwitchMaterial
-                    android:id="@+id/switch_device_info"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="@string/device_info" />
-
                 <TextView
                     android:id="@+id/text_status_sms_permission"
                     android:layout_width="match_parent"
