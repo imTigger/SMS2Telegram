@@ -5,18 +5,20 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@drawable/bg_dark_glow"
     android:fitsSystemWindows="true">
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="?attr/colorPrimary"
+        android:background="@android:color/transparent"
+        android:paddingStart="14dp"
+        android:paddingEnd="10dp"
         android:theme="@style/ThemeOverlay.Actionbar"
         app:popupTheme="@style/ThemeOverlay.SmsForwarder.ToolbarPopup"
-        app:titleTextColor="@color/md_theme_onPrimary"
-        app:navigationIconTint="@color/md_theme_onPrimary"
-        app:title="@string/app_name" />
+        app:title="@string/app_name"
+        app:titleTextColor="@color/dark_text" />
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
@@ -28,8 +30,12 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="24dp">
+            android:paddingStart="@dimen/connect_horizontal_padding"
+            android:paddingEnd="@dimen/connect_horizontal_padding"
+            android:paddingTop="20dp"
+            android:paddingBottom="28dp">
 
+            <!-- Step 0: Welcome onboard -->
             <LinearLayout
                 android:id="@+id/container_step0"
                 android:layout_width="match_parent"
@@ -40,17 +46,20 @@
                     android:id="@+id/text_step0_title"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:letterSpacing="-0.035"
                     android:text="@string/step0_title"
-                    android:textStyle="bold"
-                    android:textSize="18sp" />
+                    android:textColor="@color/dark_text"
+                    android:textSize="26sp"
+                    android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/text_step0_message"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="10dp"
+                    android:lineSpacingExtra="3dp"
                     android:text="@string/step0_message"
-                    android:textColor="@color/md_theme_secondary"
+                    android:textColor="@color/dark_muted"
                     android:textSize="14sp" />
 
                 <TextView
@@ -58,17 +67,33 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
+                    android:lineSpacingExtra="3dp"
                     android:text="@string/step0_message2"
-                    android:textColor="@android:color/holo_red_dark"
+                    android:textColor="@color/dark_warning"
                     android:textSize="14sp" />
-
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/button_step0_continue"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:text="@string/step0_continue" />
+                    android:layout_height="48dp"
+                    android:layout_marginTop="22dp"
+                    android:background="@drawable/bg_primary_gradient"
+                    android:elevation="6dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:letterSpacing="0.055"
+                    android:text="@string/step0_continue"
+                    android:textAllCaps="true"
+                    android:textColor="@color/dark_text"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="@null"
+                    app:icon="@drawable/ic_shield_check"
+                    app:iconGravity="textStart"
+                    app:iconPadding="10dp"
+                    app:iconSize="18dp"
+                    app:iconTint="@color/dark_text"
+                    app:rippleColor="#33FFFFFF" />
             </LinearLayout>
 
             <!-- Step 1: Telegram configuration -->
@@ -83,77 +108,190 @@
                     android:id="@+id/text_step1_title"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:letterSpacing="-0.035"
                     android:text="@string/step1_title"
-                    android:textStyle="bold"
-                    android:textSize="18sp" />
+                    android:textColor="@color/dark_text"
+                    android:textSize="26sp"
+                    android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/text_step1_description"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="@string/step1_description" />
+                    android:layout_marginTop="10dp"
+                    android:lineSpacingExtra="3dp"
+                    android:text="@string/step1_description"
+                    android:textColor="@color/dark_muted"
+                    android:textSize="14sp" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/button_learn_how_to_obtain"
                     style="@style/Widget.MaterialComponents.Button.TextButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="@string/learn_how_to_obtain"
-                    android:padding="0dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginBottom="18dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:letterSpacing="0.075"
                     android:minHeight="0dp"
-                    android:minWidth="0dp" />
+                    android:minWidth="0dp"
+                    android:padding="0dp"
+                    android:text="@string/learn_how_to_obtain"
+                    android:textAllCaps="true"
+                    android:textColor="@color/dark_cyan_light"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    app:icon="@drawable/ic_help"
+                    app:iconGravity="textStart"
+                    app:iconPadding="9dp"
+                    app:iconSize="18dp"
+                    app:iconTint="@color/dark_cyan_light" />
 
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/input_layout_token"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.FilledBox"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:hint="@string/hint_api_token">
+                    android:background="@drawable/bg_card_dark"
+                    android:elevation="12dp"
+                    android:orientation="vertical">
 
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/input_token"
+                    <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:maxLines="2" />
-                </com.google.android.material.textfield.TextInputLayout>
+                        android:layout_marginBottom="9dp"
+                        android:text="@string/hint_api_token"
+                        android:textColor="@color/dark_label"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
 
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/input_layout_chat_id"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.FilledBox"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:hint="@string/hint_chat_id"
-                    app:helperText="@string/helper_chat_id">
-
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/input_chat_id"
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/input_layout_token"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:inputType="text"
-                        android:maxLines="1" />
-                </com.google.android.material.textfield.TextInputLayout>
+                        android:hint="@string/hint_api_token"
+                        app:boxBackgroundColor="@color/dark_input_bg"
+                        app:boxCornerRadiusBottomEnd="11dp"
+                        app:boxCornerRadiusBottomStart="11dp"
+                        app:boxCornerRadiusTopEnd="11dp"
+                        app:boxCornerRadiusTopStart="11dp"
+                        app:boxStrokeColor="@color/box_stroke_dark"
+                        app:boxStrokeErrorColor="@color/dark_warning"
+                        app:endIconMode="password_toggle"
+                        app:endIconTint="@color/dark_muted"
+                        app:errorTextColor="@color/dark_warning"
+                        app:hintEnabled="false"
+                        app:startIconContentDescription="@string/paste_token"
+                        app:startIconDrawable="@drawable/ic_paste"
+                        app:startIconTint="@color/dark_muted">
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/button_get_chat_id"
-                    style="@style/Widget.MaterialComponents.Button.TextButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="@string/button_get_chat_id" />
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/input_token"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="@string/token_placeholder"
+                            android:importantForAutofill="no"
+                            android:inputType="textPassword"
+                            android:maxLines="1"
+                            android:paddingTop="14dp"
+                            android:paddingBottom="14dp"
+                            android:textColor="@color/dark_text"
+                            android:textColorHint="@color/dark_placeholder"
+                            android:textSize="15sp" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:layout_marginBottom="9dp"
+                        android:text="@string/hint_chat_id"
+                        android:textColor="@color/dark_label"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/input_layout_chat_id"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/hint_chat_id"
+                        app:boxBackgroundColor="@color/dark_input_bg"
+                        app:boxCornerRadiusBottomEnd="11dp"
+                        app:boxCornerRadiusBottomStart="11dp"
+                        app:boxCornerRadiusTopEnd="11dp"
+                        app:boxCornerRadiusTopStart="11dp"
+                        app:boxStrokeColor="@color/box_stroke_dark"
+                        app:boxStrokeErrorColor="@color/dark_warning"
+                        app:errorTextColor="@color/dark_warning"
+                        app:hintEnabled="false">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/input_chat_id"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="@string/chat_id_placeholder"
+                            android:importantForAutofill="no"
+                            android:inputType="text"
+                            android:maxLines="1"
+                            android:paddingTop="14dp"
+                            android:paddingBottom="14dp"
+                            android:textColor="@color/dark_text"
+                            android:textColorHint="@color/dark_placeholder"
+                            android:textSize="15sp" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/button_get_chat_id"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="16dp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:letterSpacing="0.055"
+                        android:text="@string/button_get_chat_id"
+                        android:textAllCaps="true"
+                        android:textColor="@color/dark_cyan_pale"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="@color/dark_cyan_bg"
+                        app:cornerRadius="11dp"
+                        app:icon="@drawable/ic_search"
+                        app:iconGravity="textStart"
+                        app:iconPadding="10dp"
+                        app:iconSize="18dp"
+                        app:iconTint="@color/dark_cyan_pale"
+                        app:rippleColor="#3310B5D4"
+                        app:strokeColor="@color/dark_cyan_stroke"
+                        app:strokeWidth="1dp" />
+                </LinearLayout>
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/button_validate_and_continue"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
-                    android:text="@string/label_validate_and_continue" />
+                    android:layout_height="48dp"
+                    android:layout_marginTop="17dp"
+                    android:background="@drawable/bg_primary_gradient"
+                    android:elevation="8dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:letterSpacing="0.055"
+                    android:text="@string/label_validate_and_continue"
+                    android:textAllCaps="true"
+                    android:textColor="@color/dark_text"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="@null"
+                    app:icon="@drawable/ic_shield_check"
+                    app:iconGravity="textStart"
+                    app:iconPadding="10dp"
+                    app:iconSize="18dp"
+                    app:iconTint="@color/dark_text"
+                    app:rippleColor="#33FFFFFF" />
             </LinearLayout>
 
-            <!-- Step 2: SMS permission -->
+            <!-- Step 2: SMS permission (includes Verified state) -->
             <LinearLayout
                 android:id="@+id/container_step2"
                 android:layout_width="match_parent"
@@ -161,20 +299,67 @@
                 android:orientation="vertical"
                 android:visibility="gone">
 
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_card_dark"
+                    android:elevation="12dp"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:paddingTop="32dp"
+                    android:paddingBottom="32dp">
+
+                    <FrameLayout
+                        android:layout_width="84dp"
+                        android:layout_height="84dp"
+                        android:background="@drawable/bg_verified_circle">
+
+                        <ImageView
+                            android:layout_width="42dp"
+                            android:layout_height="42dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="@string/verified_title"
+                            android:src="@drawable/ic_check"
+                            app:tint="@color/dark_success" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="18dp"
+                        android:text="@string/verified_title"
+                        android:textColor="@color/dark_success"
+                        android:textSize="26sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/verified_message"
+                        android:textColor="@color/dark_label"
+                        android:textSize="15sp" />
+                </LinearLayout>
+
                 <TextView
                     android:id="@+id/text_step2_title"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
                     android:text="@string/step2_title"
-                    android:textStyle="bold"
-                    android:textSize="18sp" />
+                    android:textColor="@color/dark_text"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/text_step2_description"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:text="@string/step2_description" />
+                    android:lineSpacingExtra="3dp"
+                    android:text="@string/step2_description"
+                    android:textColor="@color/dark_muted"
+                    android:textSize="14sp" />
 
                 <TextView
                     android:id="@+id/text_permission"
@@ -182,16 +367,31 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:text=""
-                    android:textColor="@color/md_theme_secondary"
+                    android:textColor="@color/dark_label"
                     android:textSize="14sp" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/button_request_permission"
-                    style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="@string/request_permission" />
+                    android:layout_height="48dp"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_primary_gradient"
+                    android:elevation="6dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:letterSpacing="0.055"
+                    android:text="@string/request_permission"
+                    android:textAllCaps="true"
+                    android:textColor="@color/dark_text"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="@null"
+                    app:icon="@drawable/ic_shield_check"
+                    app:iconGravity="textStart"
+                    app:iconPadding="10dp"
+                    app:iconSize="18dp"
+                    app:iconTint="@color/dark_text"
+                    app:rippleColor="#33FFFFFF" />
             </LinearLayout>
 
             <!-- Step 3: Forwarding & status -->
@@ -203,87 +403,150 @@
                 android:visibility="gone">
 
                 <ImageView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
                     android:layout_gravity="center"
                     android:layout_marginTop="8dp"
-                    android:layout_marginStart="20dp"
-                    android:layout_marginEnd="20dp"
                     android:contentDescription="@string/app_name"
-                    android:src="@mipmap/ic_launcher"/>
+                    android:src="@mipmap/ic_launcher" />
 
-                <com.google.android.material.switchmaterial.SwitchMaterial
-                    android:id="@+id/switch_forwarding"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:text="@string/label_forwarding_enabled" />
+                    android:background="@drawable/bg_card_dark"
+                    android:elevation="12dp"
+                    android:orientation="vertical">
 
-                <com.google.android.material.switchmaterial.SwitchMaterial
-                    android:id="@+id/switch_show_sim_name"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="@string/show_sim_name" />
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/switch_forwarding"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:theme="@style/ThemeOverlay.SmsForwarder.Switch"
+                        android:text="@string/label_forwarding_enabled"
+                        android:textColor="@color/dark_text"
+                        android:textSize="15sp" />
 
-                <TextView
-                    android:id="@+id/text_status_sms_permission"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    tools:text="SMS Permission Granted" />
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/switch_show_sim_name"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:theme="@style/ThemeOverlay.SmsForwarder.Switch"
+                        android:text="@string/show_sim_name"
+                        android:textColor="@color/dark_text"
+                        android:textSize="15sp" />
 
-                <TextView
-                    android:id="@+id/text_status_phone_state_permission"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    tools:text="Phone State Permission Granted" />
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/switch_device_info"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:theme="@style/ThemeOverlay.SmsForwarder.Switch"
+                        android:text="@string/device_info"
+                        android:textColor="@color/dark_text"
+                        android:textSize="15sp" />
 
-                <TextView
-                    android:id="@+id/text_status_telegram"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    tools:text="Telegram Configured" />
+                    <TextView
+                        android:id="@+id/text_status_sms_permission"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:textColor="@color/dark_muted"
+                        android:textSize="13sp"
+                        tools:text="SMS Permission Granted" />
 
-                <TextView
-                    android:id="@+id/text_pending_queue"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    tools:text="Pending delivery queue: 0 message(s)" />
+                    <TextView
+                        android:id="@+id/text_status_phone_state_permission"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:textColor="@color/dark_muted"
+                        android:textSize="13sp"
+                        tools:text="Phone State Permission Granted" />
 
-                <TextView
-                    android:id="@+id/text_preview_label"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
-                    android:text="@string/label_latest_action"
-                    android:textStyle="bold" />
+                    <TextView
+                        android:id="@+id/text_status_telegram"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:textColor="@color/dark_muted"
+                        android:textSize="13sp"
+                        tools:text="Telegram Configured" />
 
-                <TextView
-                    android:id="@+id/text_preview"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="@string/label_not_configured"
-                    android:textColor="@color/md_theme_secondary" />
+                    <TextView
+                        android:id="@+id/text_pending_queue"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:textColor="@color/dark_cyan_light"
+                        android:textSize="13sp"
+                        tools:text="Pending delivery queue: 0 message(s)" />
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/button_test_message"
-                    style="@style/Widget.MaterialComponents.Button.TextButton"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:text="@string/test_message_button" />
+                    <TextView
+                        android:id="@+id/text_preview_label"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:text="@string/label_latest_action"
+                        android:textColor="@color/dark_label"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/button_retry_pending"
-                    style="@style/Widget.MaterialComponents.Button.TextButton"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/button_retry_pending" />
+                    <TextView
+                        android:id="@+id/text_preview"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_input_dark"
+                        android:text="@string/label_not_configured"
+                        android:textColor="@color/dark_muted"
+                        android:textSize="13sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/button_test_message"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="46dp"
+                        android:layout_marginTop="16dp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:letterSpacing="0.055"
+                        android:text="@string/test_message_button"
+                        android:textAllCaps="true"
+                        android:textColor="@color/dark_cyan_pale"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="@color/dark_cyan_bg"
+                        app:cornerRadius="11dp"
+                        app:icon="@drawable/ic_shield_check"
+                        app:iconGravity="textStart"
+                        app:iconSize="18dp"
+                        app:iconTint="@color/dark_cyan_pale"
+                        app:strokeColor="@color/dark_cyan_stroke"
+                        app:strokeWidth="1dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/button_retry_pending"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="46dp"
+                        android:layout_marginTop="10dp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:letterSpacing="0.055"
+                        android:text="@string/button_retry_pending"
+                        android:textAllCaps="true"
+                        android:textColor="@color/dark_cyan_pale"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="@color/dark_cyan_bg"
+                        app:cornerRadius="11dp"
+                        app:strokeColor="@color/dark_cyan_stroke"
+                        app:strokeWidth="1dp" />
+                </LinearLayout>
             </LinearLayout>
 
         </LinearLayout>

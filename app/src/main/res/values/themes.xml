@@ -1,27 +1,55 @@
 <resources>
-    <style name="Theme.SmsForwarder" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/md_theme_primary</item>
-        <item name="colorPrimaryVariant">@color/md_theme_primary</item>
-        <item name="colorOnPrimary">@color/md_theme_onPrimary</item>
-        <item name="android:statusBarColor">@color/md_theme_primary</item>
-        <item name="android:navigationBarColor">@color/md_theme_primary</item>
+    <style name="Theme.SmsForwarder" parent="Theme.MaterialComponents.NoActionBar">
+        <item name="colorPrimary">@color/dark_cyan</item>
+        <item name="colorPrimaryVariant">@color/dark_blue</item>
+        <item name="colorOnPrimary">@color/dark_text</item>
+        <item name="colorSecondary">@color/dark_cyan_light</item>
+        <item name="colorSurface">@color/dark_surface</item>
+        <item name="android:colorBackground">@color/dark_bg</item>
+        <item name="android:windowBackground">@drawable/bg_dark_glow</item>
+        <item name="android:statusBarColor">@color/dark_bg</item>
+        <item name="android:navigationBarColor">@color/dark_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:textColorPrimary">@color/dark_text</item>
+        <item name="android:textColorSecondary">@color/dark_muted</item>
+        <item name="alertDialogTheme">@style/ThemeOverlay.SmsForwarder.Dialog</item>
     </style>
 
     <style name="ThemeOverlay.Actionbar" parent="ThemeOverlay.MaterialComponents.ActionBar">
-        <item name="colorPrimary">@color/md_theme_primary</item>
-        <item name="colorOnPrimary">@color/md_theme_onPrimary</item>
-        <item name="android:textColorPrimary">@color/md_theme_onPrimary</item>
+        <item name="colorPrimary">@color/dark_bg</item>
+        <item name="colorOnPrimary">@color/dark_text</item>
+        <item name="android:textColorPrimary">@color/dark_text</item>
         <item name="popupTheme">@style/ThemeOverlay.SmsForwarder.ToolbarPopup</item>
     </style>
 
     <style name="ThemeOverlay.SmsForwarder.ToolbarPopup" parent="ThemeOverlay.MaterialComponents">
-        <item name="android:textColorPrimary">@color/md_theme_onPrimary</item>
-        <item name="android:textColorSecondary">@color/md_theme_onPrimary</item>
-        <item name="android:colorBackground">@color/md_theme_primary</item>
+        <item name="android:textColorPrimary">@color/dark_text</item>
+        <item name="android:textColorSecondary">@color/dark_label</item>
+        <item name="android:colorBackground">@color/dark_surface</item>
         <item name="android:itemTextAppearance">@style/TextAppearance.SmsForwarder.PopupItem</item>
     </style>
 
     <style name="TextAppearance.SmsForwarder.PopupItem" parent="TextAppearance.MaterialComponents.Body2">
-        <item name="android:textColor">@color/md_theme_primary</item>
+        <item name="android:textColor">@color/dark_text</item>
+    </style>
+
+    <style name="ThemeOverlay.SmsForwarder.Dialog" parent="ThemeOverlay.MaterialComponents.Dialog.Alert">
+        <item name="colorPrimary">@color/dark_cyan_light</item>
+        <item name="colorOnPrimary">@color/dark_text</item>
+        <item name="android:colorBackground">@color/dark_surface</item>
+        <item name="android:textColorPrimary">@color/dark_text</item>
+        <item name="android:textColorSecondary">@color/dark_label</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.SmsForwarder.DialogButton</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.SmsForwarder.DialogButton</item>
+    </style>
+
+    <style name="Widget.SmsForwarder.DialogButton" parent="Widget.MaterialComponents.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/dark_cyan_light</item>
+    </style>
+
+    <style name="ThemeOverlay.SmsForwarder.Switch" parent="">
+        <item name="colorPrimary">@color/dark_cyan</item>
+        <item name="colorSecondary">#334155</item>
     </style>
 </resources>

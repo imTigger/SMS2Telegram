@@ -41,7 +41,7 @@
     <string name="step2_completed">We are all set, Enjoy!</string>
     <string name="label_validate_and_continue">Validate and Continue</string>
     <string name="button_get_chat_id">Find Chat ID</string>
-    <string name="button_get_chat_id_loading">Fetching chats...</string>
+    <string name="button_get_chat_id_loading">Searching...</string>
     <string name="helper_chat_id">You may use "Find Chat ID" to find it or fill it manually.</string>
     <string name="chat_id_selection_title">Select a chat</string>
     <string name="chat_id_empty">No recent chats found. Please send a message to your bot and try again.</string>
@@ -65,6 +65,7 @@
     <string name="pending_messages_empty">No pending messages in the delivery queue.</string>
     <string name="pending_message_entry_title">Message %1$d from %2$s queued at %3$s</string>
     <string name="show_sim_name">Show SIM Name</string>
+    <string name="device_info">Include device info in forwarded messages</string>
     <string name="reset_confirm_title">Confirm Reset</string>
     <string name="reset_confirm_message">This will clear your Telegram configuration and disable forwarding.\nAre you sure?</string>
     <string name="permission_denied_title">Permission Required</string>
@@ -74,4 +75,22 @@
     <string name="sms_permission_denied_title">SMS Permission Required</string>
     <string name="sms_permission_denied_message">SMS permission is required to receive and forward messages. Please enable it in app settings.</string>
     <string name="open_settings">Open Settings</string>
+
+    <!-- Dark connect UI -->
+    <string name="verified_heading">Welcome</string>
+    <string name="verified_title">Verified</string>
+    <string name="verified_message">Your connection has been saved successfully</string>
+    <string name="help_title">Get your Telegram details</string>
+    <string name="help_step1">1. Open Telegram and message @BotFather.</string>
+    <string name="help_step2">2. Send /newbot and follow the prompts. Copy the bot token it gives you and keep it private.</string>
+    <string name="help_step3">3. Open your new bot and press Start. Use \"Find Chat ID\" in the app, or get your chat ID from the bot\'s update data.</string>
+    <string name="help_note">Your token stays on this device and is never shared with any third party.</string>
+    <string name="help_open_botfather">Open @BotFather</string>
+    <string name="token_placeholder">123456789:ABCdefGHIjklM</string>
+    <string name="chat_id_placeholder">e.g. 987654321</string>
+    <string name="paste_token">Paste token</string>
+    <string name="toast_clipboard_empty">Clipboard is empty.</string>
+    <string name="toast_token_pasted">Token pasted.</string>
+    <string name="toast_paste_hint">Paste blocked. Tap and hold the token field, then choose Paste.</string>
+    <string name="validating">Validating...</string>
 </resources>
