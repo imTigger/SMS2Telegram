@@ -257,6 +257,11 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        binding.switchDeviceInfo.setOnCheckedChangeListener { view, isChecked ->
+            if (!view.isPressed) return@setOnCheckedChangeListener
+            settingsRepository.setDeviceInfoEnabled(isChecked)
+        }
+
         // Step 4: test message
         binding.buttonTestMessage.setOnClickListener {
             sendTestMessage()
@@ -302,6 +307,7 @@ class MainActivity : AppCompatActivity() {
         // Update show SIM name toggle state
         val showSimNameEnabled = settingsRepository.isShowSimNameEnabled()
         binding.switchShowSimName.isChecked = showSimNameEnabled && phoneStateGranted
+        binding.switchDeviceInfo.isChecked = settingsRepository.isDeviceInfoEnabled()
 
         val hasSettings = settingsRepository.loadSettings() != null
         binding.textStatusTelegram.text = if (hasSettings) {
@@ -443,6 +449,7 @@ class MainActivity : AppCompatActivity() {
         settingsRepository.saveLastForwardStatus("")
         settingsRepository.setForwardingEnabled(false)
         settingsRepository.setShowSimNameEnabled(false)
+        settingsRepository.setDeviceInfoEnabled(true)
         pendingMessageOutbox.clear()
         TelegramDeliveryWorker.cancel(this)
 
@@ -450,6 +457,7 @@ class MainActivity : AppCompatActivity() {
         binding.inputChatId.setText("")
         binding.switchForwarding.isChecked = false
         binding.switchShowSimName.isChecked = false
+        binding.switchDeviceInfo.isChecked = true
         binding.buttonGetChatId.isEnabled = false
         binding.buttonGetChatId.text = getString(R.string.button_get_chat_id)
         updateLastStatus()
